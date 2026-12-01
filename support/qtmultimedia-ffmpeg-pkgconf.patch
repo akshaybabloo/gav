@@ -1,0 +1,22 @@
+On Windows, Qt's qt_build_internals_disable_pkg_config() caches an empty
+PKG_CONFIG_EXECUTABLE (""). Starting with vcpkg's ffmpeg 9.0.2#5
+(microsoft/vcpkg#54774), vcpkg-cmake-wrapper.cmake uses find_program() instead
+of set(... FORCE) to locate the host pkgconf after FindFFmpeg.cmake returns.
+Because a cached "" is not *-NOTFOUND, find_program() becomes a no-op,
+find_package(PkgConfig) fails, and imported targets such as PkgConfig::libvpl
+are never created. Unset the empty cache entry at the end of FindFFmpeg.cmake
+so the vcpkg wrapper can find its host pkgconf.
+
+Verified against qtmultimedia v6.12.0.
+
+--- a/cmake/FindFFmpeg.cmake
++++ b/cmake/FindFFmpeg.cmake
+@@ -368,3 +368,8 @@ find_package_handle_standard_args(FFmpeg
+     REASON_FAILURE_MESSAGE
+     ${FIND_FFMPEG_HELP_STRING}
+ )
++
++if (CMAKE_HOST_WIN32 AND "${PKG_CONFIG_EXECUTABLE}" STREQUAL "")
++    unset(PKG_CONFIG_EXECUTABLE)
++    unset(PKG_CONFIG_EXECUTABLE CACHE)
++endif ()
