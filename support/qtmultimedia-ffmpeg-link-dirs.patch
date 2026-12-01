@@ -10,7 +10,7 @@ Restore the 6.11 behaviour of adding the FFmpeg library directory as an
 interface link directory so those bare names resolve against vcpkg's lib dir.
 
 Also, on Windows Qt's qt_build_internals_disable_pkg_config() caches an empty
-PKG_CONFIG_EXECUTABLE (""). Starting with vcpkg's ffmpeg 9.0.2#5 / 9.1#1
+PKG_CONFIG_EXECUTABLE (""). Starting with vcpkg's ffmpeg 9.0.2#5
 (microsoft/vcpkg#54774), vcpkg-cmake-wrapper.cmake uses find_program() instead
 of set(... FORCE) to locate the host pkgconf after FindFFmpeg.cmake returns.
 Because a cached "" is not *-NOTFOUND, find_program() becomes a no-op,
