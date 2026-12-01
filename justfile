@@ -6,6 +6,8 @@ build_dir := env("GAV_BUILD_DIR", "build-cli")
 build_type := env("GAV_BUILD_TYPE", "Debug")
 vcpkg_root := env("VCPKG_ROOT", home_directory() / "vcpkg")
 qt_root := env("QT_ROOT", home_directory() / "Qt" / "6.12.0" / if os() == "windows" { "msvc2022_64" } else if os() == "macos" { "macos" } else { "gcc_64" })
+qt_toolchain := qt_root / "lib" / "cmake" / "Qt6" / "qt.toolchain.cmake"
+chainload := if path_exists(qt_toolchain) == "true" { "-DVCPKG_CHAINLOAD_TOOLCHAIN_FILE=" + qt_toolchain } else { "" }
 exe := if os() == "windows" { ".exe" } else { "" }
 configure_if_needed := if path_exists(build_dir / "CMakeCache.txt") == "true" { "cmake -E true" } else { "just configure" }
 
@@ -25,7 +27,7 @@ list:
 configure:
     cmake -S . -B {{ build_dir }} -G Ninja -DCMAKE_BUILD_TYPE={{ build_type }} \
             -DCMAKE_TOOLCHAIN_FILE={{ vcpkg_root / "scripts" / "buildsystems" / "vcpkg.cmake" }} \
-            -DVCPKG_CHAINLOAD_TOOLCHAIN_FILE={{ qt_root / "lib" / "cmake" / "Qt6" / "qt.toolchain.cmake" }} \
+            {{ chainload }} \
             -DCMAKE_PREFIX_PATH={{ qt_root }}
 
 # Build the gav application
