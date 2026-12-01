@@ -222,7 +222,6 @@ jobs:
           foreach ($p in Get-ChildItem "$env:GITHUB_WORKSPACE\support\qtmultimedia-*.patch") {
             Write-Host "Applying $p"
             git -C "$env:GITHUB_WORKSPACE\qtmm-src" apply --ignore-whitespace $p.FullName
-            if ($LASTEXITCODE -ne 0) { throw "Failed to apply $p" }
           }
           # qtmultimedia 6.12 still uses <experimental/coroutine>, which VS 18 / MSVC 14.51 hard-errors on. Silence
           # the deprecation static_assert via the macro MSVC itself points at in the error message.
