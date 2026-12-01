@@ -31,6 +31,7 @@
             "avformat",
             "avfilter",
             "avdevice",
+            "network",
             "swresample",
             "swscale",
             "vulkan",
