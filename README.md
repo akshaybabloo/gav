@@ -127,7 +127,7 @@ Supported video formats: mp4, avi, mkv, mov, wmv, flv, webm, m4v, mpg
 
 ### Building
 
-Install vcpkg in your home folder (`~/vcpkg`) and Qt in `~/Qt/6.12.0/<compiler>`, then run:
+Install vcpkg in your home folder (`~/vcpkg`) and Qt in `~/Qt/6.12.1/<compiler>`, then run:
 
 | Command | What it does |
 |---|---|
@@ -143,12 +143,12 @@ Without just, configure and build with CMake directly:
 ```bash
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_TOOLCHAIN_FILE=$HOME/vcpkg/scripts/buildsystems/vcpkg.cmake \
-  -DVCPKG_CHAINLOAD_TOOLCHAIN_FILE=$HOME/Qt/6.12.0/gcc_64/lib/cmake/Qt6/qt.toolchain.cmake \
-  -DCMAKE_PREFIX_PATH=$HOME/Qt/6.12.0/gcc_64
+  -DVCPKG_CHAINLOAD_TOOLCHAIN_FILE=$HOME/Qt/6.12.1/gcc_64/lib/cmake/Qt6/qt.toolchain.cmake \
+  -DCMAKE_PREFIX_PATH=$HOME/Qt/6.12.1/gcc_64
 cmake --build build --target appgav
 ```
 
-Replace `gcc_64` with `macos` or `msvc2022_64` on macOS and Windows.
+Change `$HOME/Qt/6.12.1/gcc_64` in both places to your Qt installation. On macOS and Windows the last folder is `macos` or `msvc2022_64`.
 
 ### Formatting and linting
 
