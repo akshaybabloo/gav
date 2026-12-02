@@ -148,7 +148,7 @@ cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
 cmake --build build --target appgav
 ```
 
-Replace `gcc_64` with `macos` or `msvc2022_64` on macOS and Windows.
+Change `$HOME/Qt/6.12.0/gcc_64` in both places to your Qt installation. On macOS and Windows the last folder is `macos` or `msvc2022_64`.
 
 ### Formatting and linting
 

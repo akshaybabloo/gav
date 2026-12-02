@@ -5,7 +5,9 @@ of set(... FORCE) to locate the host pkgconf after FindFFmpeg.cmake returns.
 Because a cached "" is not *-NOTFOUND, find_program() becomes a no-op,
 find_package(PkgConfig) fails, and imported targets such as PkgConfig::libvpl
 are never created. Unset the empty cache entry at the end of FindFFmpeg.cmake
-so the vcpkg wrapper can find its host pkgconf.
+so the vcpkg wrapper can find its host pkgconf, then restore Qt's empty value
+in src/multimedia/configure.cmake right after the FFmpeg lookup, so the
+dependency checks that follow still skip pkg-config as Qt intends.
 
 Verified against qtmultimedia v6.12.0.
 
@@ -20,3 +22,27 @@ Verified against qtmultimedia v6.12.0.
 +    unset(PKG_CONFIG_EXECUTABLE)
 +    unset(PKG_CONFIG_EXECUTABLE CACHE)
 +endif ()
+--- a/src/multimedia/configure.cmake
++++ b/src/multimedia/configure.cmake
+@@ -70,7 +70,21 @@
+     set(ffmpeg_required REQUIRED)
+ endif()
+ 
++# On Windows, Qt disables pkg-config by caching an empty PKG_CONFIG_EXECUTABLE.
++# FindFFmpeg.cmake clears it so the vcpkg FFmpeg wrapper can find its host
++# pkgconf; restore it afterwards so later dependency checks still skip pkg-config.
++set(__qt_ffmpeg_pkg_config_disabled OFF)
++if (CMAKE_HOST_WIN32 AND DEFINED CACHE{PKG_CONFIG_EXECUTABLE} AND "${PKG_CONFIG_EXECUTABLE}" STREQUAL "")
++    set(__qt_ffmpeg_pkg_config_disabled ON)
++endif()
+ qt_find_package(FFmpeg PROVIDED_TARGETS FFmpeg::avcodec FFmpeg::avformat FFmpeg::avutil FFmpeg::swresample FFmpeg::swscale MODULE_NAME multimedia QMAKE_LIB ffmpeg ${ffmpeg_required})
++if (__qt_ffmpeg_pkg_config_disabled)
++    unset(PKG_CONFIG_EXECUTABLE)
++    set(PKG_CONFIG_EXECUTABLE "" CACHE STRING "Disabled pkg-config usage." FORCE)
++    set(PKG_CONFIG_FOUND FALSE)
++    set(PkgConfig_FOUND FALSE)
++endif()
++unset(__qt_ffmpeg_pkg_config_disabled)
+ qt_find_package_extend_sbom(
+     TARGETS
+         FFmpeg::avcodec
