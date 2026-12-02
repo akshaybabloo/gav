@@ -141,10 +141,9 @@ qt_add_resources(appgav "assets"
         FILES
         qtquickcontrols2.conf
         assets/fonts/MaterialSymbolsOutlined.ttf
-        assets/images/logo.png
-        assets/images/logo-bw.png
+        assets/images/logo-light.png
+        assets/images/logo-dark.png
         assets/images/icon.png
-        assets/images/icon-bw.png
         assets/images/logo.ico
         assets/images/icon.icns
         assets/resource.rc
