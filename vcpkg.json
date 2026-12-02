@@ -27,6 +27,7 @@
             "avformat",
             "avfilter",
             "avdevice",
+            "network",
             "swresample",
             "swscale",
             "vulkan",
@@ -71,8 +72,8 @@
   "overrides": [
     {
       "name": "ffmpeg",
-      "version": "9.0.2",
-      "port-version": 1
+      "version": "9.1",
+      "port-version": 2
     }
   ]
 }

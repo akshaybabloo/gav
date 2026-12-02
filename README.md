@@ -122,7 +122,7 @@ Supported video formats: mp4, avi, mkv, mov, wmv, flv, webm, m4v, mpg
 - CMake 4.0 or higher
 - vcpkg
 - Ninja
-- [just](https://just.systems/) (optional, runs the commands below)
+- [just](https://just.systems/) 1.56 or higher (optional, runs the commands below)
 - Visual Studio 2022 or higher / GCC 10 or higher / Clang 10 or higher (depending on your platform)
 
 ### Building
@@ -143,6 +143,7 @@ Without just, configure and build with CMake directly:
 ```bash
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_TOOLCHAIN_FILE=$HOME/vcpkg/scripts/buildsystems/vcpkg.cmake \
+  -DVCPKG_CHAINLOAD_TOOLCHAIN_FILE=$HOME/Qt/6.12.0/gcc_64/lib/cmake/Qt6/qt.toolchain.cmake \
   -DCMAKE_PREFIX_PATH=$HOME/Qt/6.12.0/gcc_64
 cmake --build build --target appgav
 ```
