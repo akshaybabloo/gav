@@ -1267,7 +1267,8 @@ ApplicationWindow {
                 Layout.topMargin: 4
                 fillMode: Image.PreserveAspectFit
                 smooth: true
-                source: "qrc:/assets/images/logo-bw.png"
+                source: "qrc:/assets/images/icon.png"
+                sourceSize: Qt.size(144, 144)
             }
             Text {
                 Layout.alignment: Qt.AlignHCenter

@@ -1,7 +1,7 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/images/logo-bw.png" width="10%">
-  <source media="(prefers-color-scheme: light)" srcset="assets/images/logo.png" width="10%">
-  <img alt="GAV" src="assets/images/logo.png" width="10%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/images/logo-dark.png" width="20%">
+  <source media="(prefers-color-scheme: light)" srcset="assets/images/logo-light.png" width="20%">
+  <img alt="GAV" src="assets/images/logo-light.png" width="20%">
 </picture>
 
 GAV is a simple audio and video player, backed by FFmpeg and Qt6.
